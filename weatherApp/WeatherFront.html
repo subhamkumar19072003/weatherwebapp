@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h2>Real Time Weather</h2>
+
+    <div class="input-row">
+
+        <!-- Option 1: City dropdown -->
+        <div class="input-box">
+            <label>Select a City</label>
+            <select id="citySelect">
+                <option value="" disabled selected>— Choose city —</option>
+                <optgroup label="India">
+                    <option value="12.9716,77.5946">Bengaluru</option>
+                    <option value="19.0760,72.8777">Mumbai</option>
+                    <option value="28.6139,77.2090">New Delhi</option>
+                    <option value="13.0827,80.2707">Chennai</option>
+                    <option value="17.3850,78.4867">Hyderabad</option>
+                    <option value="22.5726,88.3639">Kolkata</option>
+                    <option value="18.5204,73.8567">Pune</option>
+                    <option value="23.0225,72.5714">Ahmedabad</option>
+                </optgroup>
+                <optgroup label="Global">
+                    <option value="51.5074,-0.1278">London</option>
+                    <option value="40.7128,-74.0060">New York</option>
+                    <option value="35.6762,139.6503">Tokyo</option>
+                    <option value="48.8566,2.3522">Paris</option>
+                    <option value="-33.8688,151.2093">Sydney</option>
+                    <option value="25.2048,55.2708">Dubai</option>
+                    <option value="1.3521,103.8198">Singapore</option>
+                    <option value="55.7558,37.6173">Moscow</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <div class="divider">or</div>
+
+        <!-- Option 2: Manual lat/lon -->
+        <div class="input-box">
+            <label>Enter Coordinates</label>
+            <div class="coord-row">
+                <input type="number" id="latInput" placeholder="Latitude" step="any" min="-90" max="90" />
+                <input type="number" id="lonInput" placeholder="Longitude" step="any" min="-180" max="180" />
+                <button id="coordBtn">Go</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="idleState">Select a city or enter coordinates to see weather.</div>
+
+    <div id="weatherCard" class="hidden">
+        <div id="cityName"></div>
+        <div>
+            <span id="tempValue"></span><span class="temp-unit">°C</span>
+        </div>
+        <div class="stat-row"><span class="stat-label">Humidity &nbsp;</span><span id="humidity"></span></div>
+        <div class="stat-row"><span class="stat-label">Wind &nbsp;</span><span id="wind"></span></div>
+        <div class="stat-row"><span class="stat-label">Feels Like &nbsp;</span><span id="feelsLike"></span></div>
+        <div class="stat-row"><span class="stat-label">Visibility &nbsp;</span><span id="visibility"></span></div>
+    </div>
+
+    <div id="errorCard" class="hidden">
+        <span id="errorMsg"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
